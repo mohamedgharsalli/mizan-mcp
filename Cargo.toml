@@ -1,0 +1,21 @@
+[package]
+name = "mizan-mcp"
+version = "0.2.0"
+edition = "2021"
+description = "Mizan: bidi-safe Arabic/mixed-language AI output, as an MCP server (Rust, zero dependencies)"
+authors = ["Mohamed Amine Gharsalli"]
+license-file = "LICENSE"
+publish = false
+
+# Hardened release profile: strip symbols/debug info, link-time
+# optimization and single codegen unit to remove clean function
+# boundaries, abort on panic to drop unwinding/backtrace machinery.
+# This makes reverse engineering harder, never impossible.
+# See PROTECTION.md. (cargo test uses the dev profile and still unwinds.)
+[profile.release]
+opt-level = 3
+debug = 0
+strip = true
+lto = true
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,21 @@
+# Rust build output
+/target/
+**/*.rs.bk
+*.pdb
+
+# Local / editor / OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Secrets / local config — never commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
