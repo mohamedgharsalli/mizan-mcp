@@ -1,22 +1,25 @@
 <div align="center">
 
-# Mizan · ميزان
+<img src="assets/hero.svg" alt="Mizan · ميزان — Arabic + any language. No flipping. Ever." width="100%"/>
 
-### Arabic + any language. No flipping. Ever.
+### Your AI writes Arabic beautifully — until the sentence flips.
 
-**The bidi-safe output layer for AI** — an MCP server in Rust that makes
-Arabic mixed with French, English, numbers, code and links display in
-correct reading order, in plain text and in HTML.
+**Mizan seals every foreign-direction segment so Arabic mixed with French,
+English, numbers, code and links displays in correct reading order.
+Plain text and HTML. Zero dependencies. 1406 tests.**
 
 [![Rust](https://img.shields.io/badge/Rust-zero%20dependencies-orange?style=for-the-badge&logo=rust)](https://www.rust-lang.org/)
 [![MCP](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-blue?style=for-the-badge)](https://modelcontextprotocol.io/)
 [![Tests](https://img.shields.io/badge/tests-1406%20passing-brightgreen?style=for-the-badge)](#test-suite)
 [![Version](https://img.shields.io/badge/version-0.2.0-informational?style=for-the-badge)](#status)
+[![Registry](https://img.shields.io/badge/Official%20MCP%20Registry-io.github.mohamedgharsalli%2Fmizan-0ea5e9?style=for-the-badge)](#status)
 [![License](https://img.shields.io/badge/license-proprietary-red?style=for-the-badge)](#license)
 
 [The problem](#the-problem) · [Quick start](#quick-start) · [Tools](#tools) ·
 [How it works](#how-it-works) · [Examples](#examples) · [Skill](#the-skill) ·
 [Test suite](#test-suite) · [Roadmap](#roadmap)
+
+<img src="assets/before-after.svg" alt="Before Mizan the sentence flips; after Mizan it reads correctly" width="100%"/>
 
 </div>
 
@@ -231,10 +234,11 @@ cargo test
 - [x] Rust MCP server + Skill, zero dependencies (v0.2.0)
 - [x] 1406-test suite, hardened release binary (strip + LTO)
 - [ ] crates.io publication
-- [ ] Official MCP Registry listing (`server.json` ready)
-- [ ] Glama listing + score badge (`Dockerfile` ready)
+- [x] Official MCP Registry listing (`io.github.mohamedgharsalli/mizan`, v0.2.0)
+- [ ] Glama listing + score badge (submitted, in review; `Dockerfile` ready)
 - [ ] awesome-mcp-servers entry
-- [ ] Prebuilt release binaries (Windows / Linux / macOS)
+- [x] `mizan.mcpb` bundle in Release v0.2.0 (Linux x86-64)
+- [ ] Prebuilt release binaries (Windows / macOS)
 - [ ] Hosted HTTP variant for remote-connector directories
 
 ## Project layout
@@ -246,6 +250,7 @@ mizan-mcp/
 │   ├── main.rs       MCP server (stdio JSON-RPC) + CLI
 │   └── json.rs       minimal JSON parser/serializer, zero deps
 ├── tests/            coverage · corpus · exact · protocol
+├── assets/           hero + before/after artwork
 ├── skill/SKILL.md    the Skill any AI can follow
 ├── server.json       MCP Registry metadata
 ├── llms.txt          for AI engines
@@ -266,8 +271,11 @@ mcp-name: io.github.mohamedgharsalli/mizan
 ## Status
 
 **v0.2.0** — public at
-[github.com/mohamedgharsalli/mizan-mcp](https://github.com/mohamedgharsalli/mizan-mcp).
-Not yet on crates.io or any MCP registry; submissions prepared.
+[github.com/mohamedgharsalli/mizan-mcp](https://github.com/mohamedgharsalli/mizan-mcp),
+published in the **Official MCP Registry** as
+`io.github.mohamedgharsalli/mizan`. Glama submission in review.
+Release v0.2.0 carries the `mizan.mcpb` bundle (Linux x86-64).
+Not yet on crates.io.
 
 ## License
 

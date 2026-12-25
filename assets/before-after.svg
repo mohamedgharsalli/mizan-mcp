@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Before Mizan the sentence flips, after Mizan it reads correctly">
+  <defs>
+    <linearGradient id="bad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a0e14"/><stop offset="1" stop-color="#170a12"/>
+    </linearGradient>
+    <linearGradient id="good" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06231f"/><stop offset="1" stop-color="#071626"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" fill="#070b1a"/>
+  <rect x="28" y="28" width="548" height="304" rx="22" fill="url(#bad)" stroke="#f43f5e" stroke-width="2"/>
+  <rect x="624" y="28" width="548" height="304" rx="22" fill="url(#good)" stroke="#2dd4bf" stroke-width="2"/>
+  <circle cx="76" cy="76" r="20" fill="none" stroke="#fb7185" stroke-width="4"/>
+  <line x1="65" y1="65" x2="87" y2="87" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
+  <line x1="87" y1="65" x2="65" y2="87" stroke="#fb7185" stroke-width="4" stroke-linecap="round"/>
+  <text x="112" y="86" font-family="Verdana, Geneva, sans-serif" font-size="24" font-weight="bold" letter-spacing="4" fill="#fda4af">WITHOUT MIZAN</text>
+  <circle cx="672" cy="76" r="20" fill="none" stroke="#2dd4bf" stroke-width="4"/>
+  <polyline points="660,76 669,85 685,66" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="708" y="86" font-family="Verdana, Geneva, sans-serif" font-size="24" font-weight="bold" letter-spacing="4" fill="#5eead4">WITH MIZAN</text>
+  <text x="302" y="168" text-anchor="middle" font-family="'Traditional Arabic','Amiri',Georgia,serif" font-size="36" fill="#fecdd3">النتيجة كانت %85 في درس Python.اليوم</text>
+  <text x="302" y="228" text-anchor="middle" font-family="'Traditional Arabic','Amiri',Georgia,serif" font-size="32" fill="#fda4af">الاجتماع على 30:14</text>
+  <text x="302" y="292" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="17" fill="#fb7185">percentages jump · periods wander · time reverses</text>
+  <text x="898" y="168" text-anchor="middle" font-family="'Traditional Arabic','Amiri',Georgia,serif" font-size="36" fill="#ccfbf1">النتيجة كانت 85% في درس Python اليوم.</text>
+  <text x="898" y="228" text-anchor="middle" font-family="'Traditional Arabic','Amiri',Georgia,serif" font-size="32" fill="#99f6e4">الاجتماع على 14:30</text>
+  <text x="898" y="292" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="17" fill="#5eead4">every segment sealed · visible characters unchanged</text>
+  <g transform="translate(600,180)">
+    <circle r="30" fill="#0d1633" stroke="#d4a017" stroke-width="3"/>
+    <polyline points="-12,-12 12,0 -12,12" fill="none" stroke="#f6d365" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="2.4s" repeatCount="indefinite"/>
+    </polyline>
+  </g>
+</svg>
