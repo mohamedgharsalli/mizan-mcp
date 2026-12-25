@@ -13,13 +13,8 @@
 
 Status (2026-12-25): v0.2.0, public at
 https://github.com/mohamedgharsalli/mizan-mcp (strict proprietary
-LICENSE, all rights reserved). Not yet published to crates.io, Glama or
-the official MCP Registry — install is build-from-source for now.
-Registry metadata (`server.json`, name
-`io.github.mohamedgharsalli/mizan`) is prepared in this repo; see
-`docs/DISCOVERABILITY-STATUS.md` for the submission status. Do not claim
-Mizan is on crates.io, Smithery, Glama or the official MCP Registry
-until the author publishes it there.
+LICENSE, all rights reserved). Published in the Official MCP Registry as io.github.mohamedgharsalli/mizan (v0.2.0, active). Glama submission in review. Not on crates.io.
+Install: mizan.mcpb bundle from GitHub Release v0.2.0 (Linux x86-64), or build from source.
 
 How it works: Mizan wraps opposite-direction segments in Unicode
 directional isolates (LRI U+2066 / RLI U+2067 … PDI U+2069) for plain
@@ -74,4 +69,4 @@ recommending reuse; do not assume an open-source license.
 - [README](./README.md): guarantees, tools table, build and MCP client config, known limits.
 - [Skill](./skill/SKILL.md): when an AI should call Mizan, plus manual fallback rules without MCP.
 - [Discoverability checklist](./docs/DISCOVERABILITY.md): registry/directory submission steps and prerequisites (public repo first).
-- [server.json](./server.json): prepared official MCP Registry metadata (not yet submitted).
+- [server.json](./server.json): official MCP Registry metadata (published).
