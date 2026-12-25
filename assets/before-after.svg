@@ -17,11 +17,11 @@
   <circle cx="672" cy="76" r="20" fill="none" stroke="#2dd4bf" stroke-width="4"/>
   <polyline points="660,76 669,85 685,66" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="708" y="86" font-family="Verdana, Geneva, sans-serif" font-size="24" font-weight="bold" letter-spacing="4" fill="#5eead4">WITH MIZAN</text>
-  <text x="302" y="168" text-anchor="middle" font-family="'Traditional Arabic','Amiri',Georgia,serif" font-size="36" fill="#fecdd3">النتيجة كانت %85 في درس Python.اليوم</text>
-  <text x="302" y="228" text-anchor="middle" font-family="'Traditional Arabic','Amiri',Georgia,serif" font-size="32" fill="#fda4af">الاجتماع على 30:14</text>
+  <text x="302" y="168" text-anchor="middle" font-family="'Traditional Arabic','Amiri','Noto Naskh Arabic','Noto Sans Arabic',Georgia,serif" direction="rtl" unicode-bidi="embed" font-size="30" fill="#fecdd3">النتيجة كانت ⁦%85⁩ في درس ⁦Python.⁩اليوم</text>
+  <text x="302" y="228" text-anchor="middle" font-family="'Traditional Arabic','Amiri','Noto Naskh Arabic','Noto Sans Arabic',Georgia,serif" direction="rtl" unicode-bidi="embed" font-size="28" fill="#fda4af">الاجتماع على ⁦30:14⁩</text>
   <text x="302" y="292" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="17" fill="#fb7185">percentages jump · periods wander · time reverses</text>
-  <text x="898" y="168" text-anchor="middle" font-family="'Traditional Arabic','Amiri',Georgia,serif" font-size="36" fill="#ccfbf1">النتيجة كانت 85% في درس Python اليوم.</text>
-  <text x="898" y="228" text-anchor="middle" font-family="'Traditional Arabic','Amiri',Georgia,serif" font-size="32" fill="#99f6e4">الاجتماع على 14:30</text>
+  <text x="898" y="168" text-anchor="middle" font-family="'Traditional Arabic','Amiri','Noto Naskh Arabic','Noto Sans Arabic',Georgia,serif" direction="rtl" unicode-bidi="embed" font-size="30" fill="#ccfbf1">‫النتيجة كانت ⁦85%⁩ في درس ⁦Python⁩ اليوم.‬</text>
+  <text x="898" y="228" text-anchor="middle" font-family="'Traditional Arabic','Amiri','Noto Naskh Arabic','Noto Sans Arabic',Georgia,serif" direction="rtl" unicode-bidi="embed" font-size="28" fill="#99f6e4">الاجتماع على ⁦14:30⁩</text>
   <text x="898" y="292" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="17" fill="#5eead4">every segment sealed · visible characters unchanged</text>
   <g transform="translate(600,180)">
     <circle r="30" fill="#0d1633" stroke="#d4a017" stroke-width="3"/>

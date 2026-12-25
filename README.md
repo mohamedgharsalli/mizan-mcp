@@ -35,10 +35,10 @@ text simply never declared its direction segments.
 
 | Written (logical order) | Displayed without Mizan | Displayed with Mizan |
 |---|---|---|
-| النتيجة كانت 85% في درس Python اليوم. | النتيجة كانت %85 في درس Python.اليوم | النتيجة كانت ⁦85%⁩ في درس ⁦Python⁩ اليوم. |
-| الاجتماع يوم (Monday) على 14:30 | الاجتماع يوم (Monday) على 30:14 | الاجتماع يوم (⁦Monday⁩) على ⁦14:30⁩ |
-| الثمن 200 DT، اتصل +216 20 000 000 | الثمن DT 200، اتصل 456 260 56 216+ | الثمن ⁦200 DT⁩، اتصل ⁦+216 20 000 000⁩ |
-| Le cours de محمد أمين commence | Le cours de commence محمد أمين | Le cours de ⁧محمد أمين⁩ commence |
+| <span dir="rtl">النتيجة كانت 85% في درس Python اليوم.</span> | <span dir="rtl">النتيجة كانت ⁦%85⁩ في درس ⁦Python.⁩اليوم</span> | <span dir="rtl">النتيجة كانت ⁦85%⁩ في درس ⁦Python⁩ اليوم.</span> |
+| <span dir="rtl">الاجتماع يوم (Monday) على 14:30</span> | <span dir="rtl">الاجتماع يوم (Monday) على ⁦30:14⁩</span> | <span dir="rtl">الاجتماع يوم (⁦Monday⁩) على ⁦14:30⁩</span> |
+| <span dir="rtl">الثمن 200 DT، اتصل +216 20 000 000</span> | <span dir="rtl">الثمن ⁦DT 200⁩، اتصل ⁦000 000 20 216+⁩</span> | <span dir="rtl">الثمن ⁦200 DT⁩، اتصل ⁦+216 20 000 000⁩</span> |
+| <span dir="ltr">Le cours de محمد أمين commence</span> | <span dir="ltr">Le cours de commence محمد أمين</span> | <span dir="ltr">Le cours de ⁧محمد أمين⁩ commence</span> |
 
 Mizan seals every foreign-direction segment in Unicode directional
 isolates (`⁦ … ⁩`, invisible) for plain text, and emits `dir` + `<bdi>`
@@ -93,7 +93,6 @@ writes responses on stdout.
 
 ```sh
 ./target/release/mizan-mcp fix "النتيجة كانت 85% في درس Python اليوم."
-# النتيجة كانت ⁦85%⁩ في درس ⁦Python⁩ اليوم.
 
 ./target/release/mizan-mcp html "Le cours de محمد أمين commence demain."
 # <p dir="ltr">Le cours de <bdi dir="rtl">محمد أمين</bdi> commence demain.</p>
@@ -101,6 +100,14 @@ writes responses on stdout.
 ./target/release/mizan-mcp detect "درس Java غدوة"
 ./target/release/mizan-mcp --version
 ```
+
+Output of the first command, reading right-to-left:
+
+<div dir="rtl" align="right">
+
+النتيجة كانت ⁦85%⁩ في درس ⁦Python⁩ اليوم.
+
+</div>
 
 ## Tools
 
@@ -158,27 +165,30 @@ flowchart LR
 
 **Arabic + French paragraph**
 
-```text
-اليوم راجعت درس ⁦Probabilité⁩ وحضرت ⁦résumé⁩ في ورقة صفرة، وبعدها عندي
-⁦examen Huawei⁩ على الساعة ⁦16:30⁩. ⁦Le but est clair : obtenir une
-moyenne entre 14 et 15, sans perdre de temps⁩. غدوة نكمل ⁦Java⁩ و
-⁦Conception SI⁩، خطوة بخطوة.
-```
+<div dir="rtl" align="right">
 
-**Markdown**
+اليوم راجعت درس ⁦Probabilité⁩ وحضرت ⁦résumé⁩ في ورقة صفرة، وبعدها عندي ⁦examen Huawei⁩ على الساعة ⁦16:30⁩. ⁦Le but est clair : obtenir une moyenne entre 14 et 15, sans perdre de temps⁩. غدوة نكمل ⁦Java⁩ و ⁦Conception SI⁩، خطوة بخطوة.
 
-```text
+</div>
+
+**Markdown** (heading and list items each keep their own direction)
+
+<div dir="rtl" align="right">
+
 # درس ⁦Python⁩
 
 - راجع **⁦Conception SI⁩** على ⁦14h30⁩
 - الثمن ⁦50 €⁩ أو ⁦200 DT⁩، اتصل ⁦+216 20 000 000⁩
-```
+
+</div>
 
 **Quotes, dates, weather**
 
-```text
+<div dir="rtl" align="right">
+
 قال: «⁦Python⁩»، (⁦Java⁩) و ⁦l'examen⁩ يوم ⁦25/12/2026⁩ على ⁦14h30⁩، الحرارة ⁦-5°C⁩
-```
+
+</div>
 
 ## The Skill
 
