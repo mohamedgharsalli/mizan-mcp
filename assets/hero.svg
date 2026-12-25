@@ -1,4 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Mizan — Arabic plus any language, no flipping">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Mizan — Arabic plus any language, no flipping">
+  <style>
+    /* Hover interaction: works when the SVG is opened directly or inlined.
+       GitHub README renders this as an &lt;img&gt;, where pointer events do not
+       reach the SVG document, so hover is best-effort there; the SMIL/CSS
+       idle animations still run. No JavaScript is used. */
+    .glow { opacity: 0.6; transition: opacity 0.6s ease; }
+    svg:hover .glow { opacity: 1; }
+    .hoverGlow { opacity: 0; transition: opacity 0.6s ease; }
+    svg:hover .hoverGlow { opacity: 0.55; }
+    .starsLayer { opacity: 0.75; transition: opacity 0.6s ease; }
+    svg:hover .starsLayer { opacity: 1; }
+    .beamHover {
+      transform-box: view-box;
+      transform-origin: 600px 52px;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    svg:hover .beamHover { transform: rotate(4.5deg); }
+    .panL { transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    svg:hover .panL { transform: translateY(7px); }
+    .panR { transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    svg:hover .panR { transform: translateY(-7px); }
+    .title { transition: filter 0.6s ease; }
+    svg:hover .title { filter: drop-shadow(0 0 18px rgba(246, 211, 101, 0.85)); }
+    .ornament {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 1s ease;
+    }
+    svg:hover .ornament { transform: rotate(45deg) scale(1.08); }
+    .tagline { transition: fill 0.6s ease; }
+    svg:hover .tagline { fill: #ffffff; }
+  </style>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#070b1a"/>
@@ -18,9 +50,13 @@
       <stop offset="0" stop-color="#2dd4bf"/>
       <stop offset="1" stop-color="#38bdf8"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.55">
       <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.28"/>
       <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hoverGlowGrad" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#f6d365" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#f6d365" stop-opacity="0"/>
     </radialGradient>
     <pattern id="stars" width="90" height="90" patternUnits="userSpaceOnUse">
       <circle cx="12" cy="18" r="1.4" fill="#ffffff" opacity="0.35"/>
@@ -29,43 +65,63 @@
       <circle cx="34" cy="80" r="0.8" fill="#2dd4bf" opacity="0.5"/>
     </pattern>
   </defs>
-  <rect width="1200" height="400" fill="url(#bg)"/>
-  <rect width="1200" height="400" fill="url(#stars)"/>
-  <ellipse cx="600" cy="170" rx="520" ry="210" fill="url(#glow)"/>
-  <!-- eight-point star ornament -->
-  <g transform="translate(105,88)" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.85">
-    <rect x="-34" y="-34" width="68" height="68"/>
-    <rect x="-34" y="-34" width="68" height="68" transform="rotate(45)"/>
-    <circle r="10" fill="url(#gold)" stroke="none"/>
-    <animateTransform attributeName="transform" type="rotate" from="0 105 88" to="360 105 88" dur="60s" repeatCount="indefinite" additive="sum"/>
-  </g>
-  <g transform="translate(1095,312)" fill="none" stroke="url(#teal)" stroke-width="2" opacity="0.7">
-    <rect x="-26" y="-26" width="52" height="52"/>
-    <rect x="-26" y="-26" width="52" height="52" transform="rotate(45)"/>
-    <circle r="7" fill="url(#teal)" stroke="none"/>
-  </g>
-  <!-- balance motif -->
-  <g stroke="url(#gold)" stroke-width="4" stroke-linecap="round" fill="none">
-    <line x1="600" y1="58" x2="600" y2="118"/>
-    <g>
-      <line x1="468" y1="74" x2="732" y2="74"/>
-      <line x1="468" y1="74" x2="440" y2="118"/>
-      <line x1="468" y1="74" x2="496" y2="118"/>
-      <line x1="732" y1="74" x2="704" y2="118"/>
-      <line x1="732" y1="74" x2="760" y2="118"/>
-      <animateTransform attributeName="transform" type="rotate" values="-2.2 600 74;2.2 600 74;-2.2 600 74" dur="7s" repeatCount="indefinite"/>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect class="starsLayer" width="1200" height="300" fill="url(#stars)"/>
+  <ellipse class="glow" cx="600" cy="135" rx="520" ry="155" fill="url(#glow)"/>
+  <ellipse class="hoverGlow" cx="600" cy="135" rx="480" ry="145" fill="url(#hoverGlowGrad)">
+    <animate attributeName="opacity" begin="mouseover" dur="1.2s" values="0;0.55;0.55" fill="freeze"/>
+    <animate attributeName="opacity" begin="mouseout" dur="0.6s" values="0.55;0" fill="freeze"/>
+  </ellipse>
+  <!-- eight-point star ornaments -->
+  <g transform="translate(88,64)" fill="none" stroke="url(#gold)" stroke-width="2" opacity="0.85">
+    <g class="ornament">
+      <g>
+        <rect x="-28" y="-28" width="56" height="56"/>
+        <rect x="-28" y="-28" width="56" height="56" transform="rotate(45)"/>
+        <circle r="8" fill="url(#gold)" stroke="none"/>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" repeatCount="indefinite"/>
+      </g>
     </g>
-    <path d="M428 118 Q468 142 508 118" fill="url(#gold)" fill-opacity="0.18"/>
-    <path d="M692 118 Q732 142 772 118" fill="url(#teal)" fill-opacity="0.18" stroke="url(#teal)"/>
-    <circle cx="600" cy="52" r="9" fill="url(#gold)" stroke="none"/>
   </g>
-  <text x="468" y="112" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#ffe9a8">ع</text>
-  <text x="732" y="112" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#a5f3fc">A</text>
+  <g transform="translate(1112,236)" fill="none" stroke="url(#teal)" stroke-width="2" opacity="0.7">
+    <g class="ornament">
+      <rect x="-22" y="-22" width="44" height="44"/>
+      <rect x="-22" y="-22" width="44" height="44" transform="rotate(45)"/>
+      <circle r="6" fill="url(#teal)" stroke="none"/>
+    </g>
+  </g>
+  <!-- balance motif: CSS hover tilts .beamHover, SMIL keeps the idle rock -->
+  <g stroke="#d4a017" stroke-width="4" stroke-linecap="round" fill="none">
+    <line x1="600" y1="38" x2="600" y2="88"/>
+    <g class="beamHover">
+      <g>
+        <line x1="480" y1="52" x2="720" y2="52"/>
+        <line x1="480" y1="52" x2="456" y2="92"/>
+        <line x1="480" y1="52" x2="504" y2="92"/>
+        <line x1="720" y1="52" x2="696" y2="92"/>
+        <line x1="720" y1="52" x2="744" y2="92"/>
+        <animateTransform attributeName="transform" type="rotate" values="-2.2 600 52;2.2 600 52;-2.2 600 52" dur="7s" repeatCount="indefinite"/>
+      </g>
+    </g>
+    <g class="panL">
+      <path d="M452 92 Q480 112 508 92" fill="url(#gold)" fill-opacity="0.18"/>
+    </g>
+    <g class="panR">
+      <path d="M692 92 Q720 112 748 92" fill="url(#teal)" fill-opacity="0.18" stroke="url(#teal)"/>
+    </g>
+    <circle cx="600" cy="32" r="8" fill="url(#gold)" stroke="none"/>
+  </g>
+  <g class="panL">
+    <text x="480" y="87" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#ffe9a8">ع</text>
+  </g>
+  <g class="panR">
+    <text x="720" y="87" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#a5f3fc">A</text>
+  </g>
   <!-- titles -->
-  <text x="600" y="218" text-anchor="middle" font-family="'Traditional Arabic','Amiri',Georgia,serif" font-size="92" font-weight="bold" fill="url(#gold)">ميزان</text>
-  <text x="600" y="272" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="44" font-weight="bold" letter-spacing="18" fill="#ffffff">MIZAN</text>
-  <line x1="420" y1="296" x2="780" y2="296" stroke="url(#teal)" stroke-width="2"/>
-  <circle cx="600" cy="296" r="4" fill="url(#gold)"/>
-  <text x="600" y="332" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="23" fill="#cbd5e1">Arabic + any language. No flipping. Ever.</text>
-  <text x="600" y="366" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="16" letter-spacing="3" fill="#7dd3fc">BIDI-SAFE AI OUTPUT · MCP SERVER IN RUST · 1406 TESTS</text>
+  <text class="title" x="600" y="160" text-anchor="middle" font-family="'Traditional Arabic','Amiri','Noto Naskh Arabic',Georgia,serif" font-size="72" font-weight="bold" fill="url(#gold)">ميزان</text>
+  <text x="608" y="212" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="38" font-weight="bold" letter-spacing="16" fill="#ffffff">MIZAN</text>
+  <line x1="440" y1="228" x2="760" y2="228" stroke="#2dd4bf" stroke-width="2"/>
+  <circle cx="600" cy="228" r="4" fill="url(#gold)"/>
+  <text class="tagline" x="600" y="256" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="22" fill="#cbd5e1">Arabic + any language. No flipping. Ever.</text>
+  <text x="602" y="282" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="14" letter-spacing="3" fill="#7dd3fc">BIDI-SAFE AI OUTPUT · MCP SERVER IN RUST · 1406 TESTS</text>
 </svg>
