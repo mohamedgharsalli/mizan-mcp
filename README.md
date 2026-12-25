@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="Mizan · ميزان — Arabic + any language. No flipping. Ever." width="100%"/>
+<img src="assets/hero.gif" alt="Mizan · ميزان — Arabic + any language. No flipping. Ever." width="100%"/>
 
 ### Your AI writes Arabic beautifully — until the sentence flips.
 
