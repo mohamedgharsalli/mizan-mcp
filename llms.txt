@@ -28,7 +28,7 @@ runs) and can be forced with a `base` argument (`"rtl"` / `"ltr"`).
 Markdown-aware: emphasis markers, quotes, brackets and Arabic punctuation
 stay outside isolates; links are isolated as a whole construct, never
 inside the link destination; numbers such as `85%`, `12.500`, `14h30`,
-`50 €`, `+216 56 260 456` are single units. No API key, no network, no
+`50 €`, `+216 20 000 000` are single units. No API key, no network, no
 account: stdio JSON-RPC only.
 
 Tools (MCP, stdio):

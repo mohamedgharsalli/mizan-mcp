@@ -34,7 +34,7 @@ text simply never declared its direction segments.
 |---|---|---|
 | النتيجة كانت 85% في درس Python اليوم. | النتيجة كانت %85 في درس Python.اليوم | النتيجة كانت ⁦85%⁩ في درس ⁦Python⁩ اليوم. |
 | الاجتماع يوم (Monday) على 14:30 | الاجتماع يوم (Monday) على 30:14 | الاجتماع يوم (⁦Monday⁩) على ⁦14:30⁩ |
-| الثمن 200 DT، اتصل +216 56 260 456 | الثمن DT 200، اتصل 456 260 56 216+ | الثمن ⁦200 DT⁩، اتصل ⁦+216 56 260 456⁩ |
+| الثمن 200 DT، اتصل +216 20 000 000 | الثمن DT 200، اتصل 456 260 56 216+ | الثمن ⁦200 DT⁩، اتصل ⁦+216 20 000 000⁩ |
 | Le cours de محمد أمين commence | Le cours de commence محمد أمين | Le cours de ⁧محمد أمين⁩ commence |
 
 Mizan seals every foreign-direction segment in Unicode directional
@@ -49,7 +49,7 @@ you get the exact input back.
 | **Any AI, any client** | Standard MCP over stdio — works with every MCP-capable client. No API key, no network, no account. |
 | **Plain text + HTML** | Isolates for chat/plain text; `dir` + `<bdi>` per paragraph for the web. |
 | **Markdown-aware** | Bold, links, images, inline/fenced code, headings, lists, tables — markers and punctuation stay outside isolates, link destinations are never touched. |
-| **Numbers as units** | `85%` · `25/12/2026` · `14h30` · `50 €` · `200 DT` · `+216 56 260 456` · `-5°C` · ranges · decimals. |
+| **Numbers as units** | `85%` · `25/12/2026` · `14h30` · `50 €` · `200 DT` · `+216 20 000 000` · `-5°C` · ranges · decimals. |
 | **Smart base direction** | Weighted majority per paragraph: an Arabic text starting with a Latin label or emoji still detects RTL. |
 | **Idempotent** | Running Mizan on already-fixed text never double-wraps. Pre-existing bidi controls (Trojan-Source style) are stripped and re-derived. |
 | **Zero dependencies** | Pure Rust, hand-rolled JSON. Builds offline with nothing but a Rust toolchain. Single small binary. |
@@ -168,7 +168,7 @@ moyenne entre 14 et 15, sans perdre de temps⁩. غدوة نكمل ⁦Java⁩ و
 # درس ⁦Python⁩
 
 - راجع **⁦Conception SI⁩** على ⁦14h30⁩
-- الثمن ⁦50 €⁩ أو ⁦200 DT⁩، اتصل ⁦+216 56 260 456⁩
+- الثمن ⁦50 €⁩ أو ⁦200 DT⁩، اتصل ⁦+216 20 000 000⁩
 ```
 
 **Quotes, dates, weather**
