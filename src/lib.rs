@@ -16,7 +16,7 @@
 //!   blockquotes get their own base direction. Isolates never span lines.
 //! - Markdown links/images, autolinks, emails, inline code, dates,
 //!   times (14h30), currency (50 €, $50, 200 DT) and phone numbers
-//!   (+216 56 260 456) are treated as single LTR units.
+//!   (+216 20 000 000) are treated as single LTR units.
 
 pub const LRI: char = '\u{2066}';
 pub const RLI: char = '\u{2067}';
@@ -313,7 +313,7 @@ fn slice(chars: &[(usize, char)], text: &str, a: usize, b: usize) -> String {
 /// Match a number-like unit at char position `i`.
 /// Returns (end char index, force_segment).
 /// Covers: 85%, 12.500, 12,5, 25/12/2026, 14:30, 14h30, 14h,
-/// 50 €, $50, 200 DT, +216 56 260 456, -5, 12 500, 1er.
+/// 50 €, $50, 200 DT, +216 20 000 000, -5, 12 500, 1er.
 fn match_number(chars: &[(usize, char)], text: &str, i: usize) -> Option<(usize, bool)> {
     if i >= chars.len() {
         return None;
@@ -343,7 +343,7 @@ fn match_number(chars: &[(usize, char)], text: &str, i: usize) -> Option<(usize,
         j = i + 1;
         force = true;
         if ch == '+' {
-            // Phone: +216 56 260 456 (digit groups separated by spaces).
+            // Phone: +216 20 000 000 (digit groups separated by spaces).
             // Only a spaced-group pattern is a phone; +42.5, +85%,
             // +30°C, +50 € and +216-56-260-456 fall through to the
             // normal number rules below so they stay one unit.
@@ -1663,7 +1663,7 @@ mod tests {
             "- راجع Python\n- راجع Conception SI",
             "مرحبا بالعالم Python\n\nBonjour le monde محمد",
             "الامتحان 25/12/2026 على 14h30، الثمن 200 DT أو 50 €",
-            "اتصل على +216 56 260 456 غدوة",
+            "اتصل على +216 20 000 000 غدوة",
             "قال «Python» و (Python) اليوم",
             "Je m'appelle محمد أمين.",
         ] {
@@ -1739,8 +1739,8 @@ mod tests {
         assert!(out.contains(&format!("{LRI}25/12/2026{PDI}")), "{out:?}");
         assert!(out.contains(&format!("{LRI}14h30{PDI}")), "{out:?}");
         assert!(out.contains(&format!("{LRI}50 €{PDI}")), "{out:?}");
-        let phone = to_plain("اتصل على +216 56 260 456 غدوة", None);
-        assert!(phone.contains(&format!("{LRI}+216 56 260 456{PDI}")), "{phone:?}");
+        let phone = to_plain("اتصل على +216 20 000 000 غدوة", None);
+        assert!(phone.contains(&format!("{LRI}+216 20 000 000{PDI}")), "{phone:?}");
         let prefix = to_plain("الثمن $50 فقط و -5 درجات", None);
         assert!(prefix.contains(&format!("{LRI}$50{PDI}")), "{prefix:?}");
         assert!(prefix.contains(&format!("{LRI}-5{PDI}")), "{prefix:?}");

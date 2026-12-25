@@ -190,7 +190,7 @@ plain_contains! {
     pn_currency_tnd: "الثمن 200 TND اليوم" => lri("200 TND");
     pn_currency_usd: "الثمن 100 USD اليوم" => lri("100 USD");
     pn_phone_fr: "اتصل +33 1 42 68 53 00 غدوة" => lri("+33 1 42 68 53 00");
-    pn_phone_local_groups: "الرقم 56 260 456 متاعي" => lri("56 260 456");
+    pn_phone_local_groups: "الرقم 20 000 000 متاعي" => lri("20 000 000");
     pn_ratio: "النسبة 1:2 في الخلط" => lri("1:2");
     pn_coordinates_first: "الإحداثيات 35.82, 10.64 هنا" => lri("35.82");
     pn_coordinates_second: "الإحداثيات 35.82, 10.64 هنا" => format!(", {}", lri("10.64"));
@@ -371,7 +371,7 @@ segment_has! {
     s_number_currency: "الثمن 50 € اليوم" => "number", "50 €";
     s_number_date: "الامتحان 25/12/2026 غدوة" => "number", "25/12/2026";
     s_number_time: "الساعة 14h30 تو" => "number", "14h30";
-    s_number_phone: "اتصل +216 56 260 456 غدوة" => "number", "+216 56 260 456";
+    s_number_phone: "اتصل +216 20 000 000 غدوة" => "number", "+216 20 000 000";
     s_number_range_spaced: "المدى 10 - 20 درجة" => "number", "10 - 20";
     s_math_code: "المعادلة $x^2$ اليوم" => "code", "$x^2$";
     s_display_math_code: "المعادلة $$x+y$$ اليوم" => "code", "$$x+y$$";
@@ -435,7 +435,7 @@ visible_case! {
     v_paragraphs_mix: "درس Python اليوم\n\nBonjour محمد أمين\n\nنكمل Java غدوة";
     v_hebrew_mix: "Bonjour שלום et مرحبا à tous les amis";
     v_emoji_mix: "أحسنت 🎉🎉 في درس Python اليوم ✅";
-    v_phone_mix: "اتصل على +216 56 260 456 قبل الساعة 14h30";
+    v_phone_mix: "اتصل على +216 20 000 000 قبل الساعة 14h30";
     v_date_mix: "الامتحان يوم 25/12/2026 على الساعة 16:30 تماما";
     v_path_mix: "المسار /home/user/project موجود على القرص";
     v_math_mix: "المعادلة $x^2 + 1$ و $$y = 2x$$ في الدرس";

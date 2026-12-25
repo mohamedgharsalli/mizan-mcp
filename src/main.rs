@@ -48,7 +48,7 @@ fn tool_defs() -> Json {
             ("name", Json::Str("mizan_fix_text".into())),
             (
                 "description",
-                Json::Str("Make mixed Arabic/other-language text bidi-safe plain text: opposite-direction segments, code, links, emails, Markdown links and numbers like 85%, 14h30, 50 €, +216 56 260 456 are wrapped in Unicode directional isolates so the sentence never flips on screen. Visible characters are unchanged; fenced code blocks pass through untouched; base direction is per paragraph (headings/list items get their own); idempotent — safe to run on already-fixed text. Use on any AI output mixing Arabic/Hebrew with Latin text, numbers, code or links before showing it to the user.".into()),
+                Json::Str("Make mixed Arabic/other-language text bidi-safe plain text: opposite-direction segments, code, links, emails, Markdown links and numbers like 85%, 14h30, 50 €, +216 20 000 000 are wrapped in Unicode directional isolates so the sentence never flips on screen. Visible characters are unchanged; fenced code blocks pass through untouched; base direction is per paragraph (headings/list items get their own); idempotent — safe to run on already-fixed text. Use on any AI output mixing Arabic/Hebrew with Latin text, numbers, code or links before showing it to the user.".into()),
             ),
             ("inputSchema", schema(vec![])),
         ]),
