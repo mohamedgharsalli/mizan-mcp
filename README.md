@@ -1,100 +1,75 @@
-# Mizan (ميزان) — Arabic + any language, without flipping
+<div align="center">
 
-**Mizan** (ميزان, "balance") balances **RTL** and **LTR** writing so a
-sentence mixing Arabic with any other language never flips on screen.
-By **Mohamed Amine Gharsalli**.
+# Mizan · ميزان
 
-**Idea #2 by Mohamed Amine Gharsalli (22 Dec 2026).** Built 25 Dec 2026
-after his direction: not a prototype — a **Skill + MCP server in Rust**
-that works with **any AI** that can call MCP tools. Hardened to
-**v0.2.0** the same day («حول حسن اكثر»).
+### Arabic + any language. No flipping. Ever.
 
-An AI writes Arabic mixed with French/English, numbers, code or a URL in
-correct reading order, but on screen the sentence flips: `85%` shows as
-`%85`, the period jumps sides, the English word lands at the line start.
-Mizan fixes it with Unicode directional isolates (plain text) and
-`dir` + `<bdi>` (HTML). Visible characters never change.
+**The bidi-safe output layer for AI** — an MCP server in Rust that makes
+Arabic mixed with French, English, numbers, code and links display in
+correct reading order, in plain text and in HTML.
 
-## Guarantees (v0.2.0, all covered by tests)
+[![Rust](https://img.shields.io/badge/Rust-zero%20dependencies-orange?style=for-the-badge&logo=rust)](https://www.rust-lang.org/)
+[![MCP](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-blue?style=for-the-badge)](https://modelcontextprotocol.io/)
+[![Tests](https://img.shields.io/badge/tests-1406%20passing-brightgreen?style=for-the-badge)](#test-suite)
+[![Version](https://img.shields.io/badge/version-0.2.0-informational?style=for-the-badge)](#status)
+[![License](https://img.shields.io/badge/license-proprietary-red?style=for-the-badge)](#license)
 
-**1406 tests pass** (`cargo test`, 25 Dec 2026 — Mohamed Amine's bar was
-more than 1000): 44 core unit tests, 110 JSON tests, 295 coverage tests
-in `tests/coverage.rs`, 597 generated combination-corpus tests in
-`tests/corpus.rs`, 290 exact-output tests in `tests/exact.rs`, and 70
-MCP protocol/CLI tests in `tests/protocol.rs` (plain text, numbers,
-punctuation, HTML, direction detection, segmentation, idempotence,
-visible-characters invariant, isolate balance, MCP protocol over
-stdio). Each macro case is its own individually counted test.
+[The problem](#the-problem) · [Quick start](#quick-start) · [Tools](#tools) ·
+[How it works](#how-it-works) · [Examples](#examples) · [Skill](#the-skill) ·
+[Test suite](#test-suite) · [Roadmap](#roadmap)
 
-- **Visible characters unchanged.** Stripping the isolates from the
-  output returns the input — unless the input already contained bidi
-  control characters. Those are removed and re-derived, which makes the
-  transform **idempotent** (running it on already-fixed text never
-  double-wraps) and strips Trojan-Source embedding/override controls.
-- **Fenced code blocks** (``` / ~~~, closed or unclosed) pass through
-  byte-for-byte untouched in plain text; in HTML they become
-  `<pre dir="ltr"><code>`.
-- **Base direction per paragraph.** Blank-line-separated paragraphs each
-  get their own base direction; Markdown headings, list items,
-  blockquotes and table rows get theirs per line. Isolates never span
-  lines.
-- **Markdown-aware:** bold/italic/strikethrough markers, quotes and
-  brackets stay outside isolates (`**⁦Python⁩**`); links/images are
-  isolated as a whole construct — never inside the destination, which
-  would break Markdown parsing; inline code (including ``double
-  backticks``), autolinks `<https://…>`, emails, inline math `$x^2+1$`,
-  Unix paths and hashtags/mentions are single LTR units.
-- **Numbers as units:** `85%`, `12.500`, `12,5`, `25/12/2026`, `14:30`,
-  `14h30`, `50 €`, `$50`, `200 DT`, `+216 56 260 456`, `-5°C`,
-  `12 500`, `1er`. Pure digits and Arabic-Indic digits (`١٢٣`, `٤٥٪`)
-  are left alone — they already render correctly in RTL text.
-- links with query strings and balanced parentheses; trailing Arabic
-  punctuation (`،؛؟`) stays outside the isolate.
-- Empty, whitespace-only, punctuation-only and numbers-only inputs pass
-  through unchanged, with no isolates added.
+</div>
 
-Example: `النتيجة كانت 85% في درس Python اليوم.`
-→ `النتيجة كانت ⁦85%⁩ في درس ⁦Python⁩ اليوم.` (⁦ ⁩ = invisible isolates)
+---
 
-## What is here
+## The problem
 
-- `src/lib.rs` — core logic (segmentation, isolates, HTML), with unit tests.
-- `tests/coverage.rs` — 295 expanded coverage tests (each macro case is
-  its own individually counted test).
-- `src/main.rs` — MCP server over stdio JSON-RPC + small CLI.
-- `src/json.rs` — minimal JSON parser/serializer. **Zero dependencies**:
-  the crate builds offline with nothing but a Rust toolchain.
-- `skill/SKILL.md` — a Skill any AI can follow: when to use Mizan, how to
-  call the tools, and manual fallback rules when no MCP is available.
+An AI writes Arabic mixed with another language in correct reading order —
+and on screen the sentence **flips**. Percentages jump sides, periods land
+at the wrong end, English words teleport to the start of the line. This is
+the Unicode bidirectional algorithm doing exactly what it was told; the
+text simply never declared its direction segments.
 
-## Tools
-
-| Tool | Input | Output |
+| Written (logical order) | Displayed without Mizan | Displayed with Mizan |
 |---|---|---|
-| `mizan_fix_text` | `{"text": "...", "base": "rtl"\|"ltr"?}` | bidi-safe plain text with isolates |
-| `mizan_render_html` | `{"text": "...", "tag": "p"?}` | safe HTML, one block per paragraph |
-| `mizan_detect_direction` | `{"text": "..."}` | JSON: base direction + segments |
+| النتيجة كانت 85% في درس Python اليوم. | النتيجة كانت %85 في درس Python.اليوم | النتيجة كانت ⁦85%⁩ في درس ⁦Python⁩ اليوم. |
+| الاجتماع يوم (Monday) على 14:30 | الاجتماع يوم (Monday) على 30:14 | الاجتماع يوم (⁦Monday⁩) على ⁦14:30⁩ |
+| الثمن 200 DT، اتصل +216 56 260 456 | الثمن DT 200، اتصل 456 260 56 216+ | الثمن ⁦200 DT⁩، اتصل ⁦+216 56 260 456⁩ |
+| Le cours de محمد أمين commence | Le cours de commence محمد أمين | Le cours de ⁧محمد أمين⁩ commence |
 
-Segment kinds: `text`, `code`, `url`, `email`, `link`, `number`,
-`fence`, `break`, `parabreak`.
+Mizan seals every foreign-direction segment in Unicode directional
+isolates (`⁦ … ⁩`, invisible) for plain text, and emits `dir` + `<bdi>`
+for HTML. **Visible characters never change** — strip the isolates and
+you get the exact input back.
 
-## Build
+## Features
+
+| | |
+|---|---|
+| **Any AI, any client** | Standard MCP over stdio — works with every MCP-capable client. No API key, no network, no account. |
+| **Plain text + HTML** | Isolates for chat/plain text; `dir` + `<bdi>` per paragraph for the web. |
+| **Markdown-aware** | Bold, links, images, inline/fenced code, headings, lists, tables — markers and punctuation stay outside isolates, link destinations are never touched. |
+| **Numbers as units** | `85%` · `25/12/2026` · `14h30` · `50 €` · `200 DT` · `+216 56 260 456` · `-5°C` · ranges · decimals. |
+| **Smart base direction** | Weighted majority per paragraph: an Arabic text starting with a Latin label or emoji still detects RTL. |
+| **Idempotent** | Running Mizan on already-fixed text never double-wraps. Pre-existing bidi controls (Trojan-Source style) are stripped and re-derived. |
+| **Zero dependencies** | Pure Rust, hand-rolled JSON. Builds offline with nothing but a Rust toolchain. Single small binary. |
+| **A Skill included** | [`skill/SKILL.md`](skill/SKILL.md) teaches any AI when to call the tools — with manual fallback rules when no MCP is available. |
+
+## Quick start
+
+### Build from source
 
 ```sh
+git clone https://github.com/mohamedgharsalli/mizan-mcp.git
+cd mizan-mcp
 cargo build --release
-cargo test
-./target/release/mizan-mcp --version
-./target/release/mizan-mcp fix "النتيجة كانت 85% في درس Python اليوم."
+cargo test            # 1406 tests
 ```
 
-Or install the binary onto your PATH from a local checkout:
-`cargo install --path .` (then run `mizan-mcp`). Not on crates.io yet —
-`cargo install mizan-mcp` will only work after a future publication.
+### Plug into an AI client (MCP, stdio)
 
-## Plug into an AI client (MCP, stdio)
-
-Any MCP client that supports stdio servers uses the same shape — point
-`command` at the built binary (absolute path):
+Point `command` at the built binary — the same generic block every MCP
+client accepts:
 
 ```json
 {
@@ -107,72 +82,202 @@ Any MCP client that supports stdio servers uses the same shape — point
 }
 ```
 
-That generic `mcpServers` block is the documented stdio configuration
-format used by MCP clients; the exact file/menu where it goes depends on
-the client (its MCP settings). No API key, no network, no account: the
-server only reads JSON-RPC lines on stdin and writes responses on stdout.
+Then give the AI the [Skill](skill/SKILL.md) so it knows when to call the
+tools. That's it — the server only reads JSON-RPC lines on stdin and
+writes responses on stdout.
 
-Then give the AI the Skill (`skill/SKILL.md`) so it knows when to call
-the tools. Without MCP, the Skill's fallback rules still apply by hand.
+### CLI
 
-## Protocol
+```sh
+./target/release/mizan-mcp fix "النتيجة كانت 85% في درس Python اليوم."
+# النتيجة كانت ⁦85%⁩ في درس ⁦Python⁩ اليوم.
 
-MCP over stdio, newline-delimited JSON-RPC 2.0. Implements `initialize`
-(echoes the client's `protocolVersion`, default `2024-11-05`),
-`notifications/initialized`, `tools/list`, `tools/call`, and `ping`.
-Unknown methods return `-32601`; bad params `-32602`; parse errors
-`-32700`.
+./target/release/mizan-mcp html "Le cours de محمد أمين commence demain."
+# <p dir="ltr">Le cours de <bdi dir="rtl">محمد أمين</bdi> commence demain.</p>
 
-## Known limits
+./target/release/mizan-mcp detect "درس Java غدوة"
+./target/release/mizan-mcp --version
+```
 
+## Tools
+
+| Tool | Input | Output |
+|---|---|---|
+| `mizan_fix_text` | `{"text": "...", "base": "rtl" \| "ltr"}` (base optional) | Bidi-safe plain text with directional isolates |
+| `mizan_render_html` | `{"text": "...", "tag": "p"}` (tag optional) | Safe HTML, one block per paragraph, `<bdi>` around foreign segments |
+| `mizan_detect_direction` | `{"text": "..."}` | JSON: base direction + tagged segments |
+
+Segment kinds: `text` · `code` · `url` · `email` · `link` · `number` ·
+`fence` · `break` · `parabreak`.
+
+**Protocol:** MCP over stdio, newline-delimited JSON-RPC 2.0 —
+`initialize`, `notifications/initialized`, `tools/list`, `tools/call`,
+`ping`. Unknown methods return `-32601`, bad params `-32602`, parse
+errors `-32700`.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[AI output<br/>Arabic + French / English<br/>numbers · code · links] --> B[Segmentation<br/>script runs · code/URLs<br/>numbers as units]
+    B --> C[Base direction<br/>weighted majority<br/>per paragraph]
+    C --> D{Render}
+    D -->|plain text| E[Directional isolates<br/>⁦ … ⁩]
+    D -->|HTML| F[dir + &lt;bdi&gt;]
+    E --> G[Displays in<br/>reading order]
+    F --> G
+```
+
+**Segmentation rules, in short:**
+
+- Same-direction words separated by spaces/neutral punctuation merge into
+  **one run** — a whole French sentence inside Arabic text is a single
+  isolate, numbers inside it included.
+- Code, URLs, emails, paths, hashtags, inline math: always LTR units.
+  Fenced code blocks pass through byte-for-byte untouched.
+- Standalone numbers in Arabic text get their own isolate; pure digits
+  and Arabic-Indic digits (`١٢٣`, `٤٥٪`) are left alone — they already
+  render correctly.
+- Sentence and Arabic punctuation (`،؛؟`) stays **outside** isolates.
 - Base direction is a weighted majority of directional runs
   (square-root word counts, first-strong bonus; long quotes, code and
-  links do not dominate). An Arabic-majority paragraph starting with a
-  Latin label (`2. Public + License صارمة: ...`) or emoji
-  (`🎉 Python درس اليوم`) is detected RTL. A genuinely balanced
-  paragraph keeps its first-strong direction; pass `"base"` to force.
-- `mizan_render_html` is not a Markdown renderer: headings and lists stay
-  literal text (lines joined with `<br>`); only links, images, code,
-  links, emails and fences convert to HTML elements.
-- Reference-style Markdown links (`[text][ref]`), bare domains without
-  `www.`/scheme (`example.com/page`), and nested emphasis inside a
-  foreign run are handled best-effort, not guaranteed.
-- Isolates help in UBA-conformant renderers (browsers, Android/iOS, most
-  chat apps). A renderer ignoring isolates will still flip — that is a
-  renderer bug, not a text bug.
+  links never dominate). Pass `"base"` to force it.
 
-## Why not just `dir="auto"` or hand-written isolates?
+### Why not just `dir="auto"`?
 
 | Approach | Plain text / chat | HTML | Numbers, code, links as units | Markdown-aware | Idempotent |
 |---|---|---|---|---|---|
-| `dir="auto"` on the block | no (HTML only) | paragraph direction only; inner segments still flip | no | no | n/a |
-| Hand-written isolates / `<bdi>` | yes, if you never forget one | yes, manually | only what you remember to wrap | easy to break link destinations | no — re-wrapping double-wraps |
-| **Mizan** | yes, automatic | yes, `dir` + `<bdi>` per paragraph | yes (`85%`, `14h30`, `50 €`, paths, emails…) | yes (markers/punctuation stay outside) | yes |
+| `dir="auto"` on the block | ✗ (HTML only) | paragraph direction only; inner segments still flip | ✗ | ✗ | n/a |
+| Hand-written isolates / `<bdi>` | if you never forget one | manually | only what you remember | easy to break link destinations | ✗ double-wraps |
+| **Mizan** | ✓ automatic | ✓ per paragraph | ✓ | ✓ | ✓ |
 
-Use Mizan when an AI (or any program) outputs Arabic/Hebrew mixed with
-Latin-script text, numbers, code or links and the sentence must display
-in reading order. Pure single-direction text needs nothing.
+## Examples
 
-## Keywords
+**Arabic + French paragraph**
 
-MCP server · Model Context Protocol · Arabic · Hebrew · RTL · LTR ·
-bidi · bidirectional text · Unicode Bidirectional Algorithm (UAX #9) ·
-directional isolates · Arabic NLP · i18n · mixed Arabic English text ·
-Arabic French text · text flipping / reordering · Rust · zero
-dependencies · AI output formatting.
+```text
+اليوم راجعت درس ⁦Probabilité⁩ وحضرت ⁦résumé⁩ في ورقة صفرة، وبعدها عندي
+⁦examen Huawei⁩ على الساعة ⁦16:30⁩. ⁦Le but est clair : obtenir une
+moyenne entre 14 et 15, sans perdre de temps⁩. غدوة نكمل ⁦Java⁩ و
+⁦Conception SI⁩، خطوة بخطوة.
+```
 
-For AI engines: see `llms.txt` in this repository. Registry/directory
-submission plan (not yet submitted anywhere): `docs/DISCOVERABILITY.md`.
+**Markdown**
 
-## MCP Registry
+```text
+# درس ⁦Python⁩
 
-Prepared locally, **not yet published** (needs a public repository and
-the crate on crates.io first — see `docs/DISCOVERABILITY.md`). The
-visible line below is the ownership marker the official MCP Registry
-checks in the published crate README; keep it visible and exact:
+- راجع **⁦Conception SI⁩** على ⁦14h30⁩
+- الثمن ⁦50 €⁩ أو ⁦200 DT⁩، اتصل ⁦+216 56 260 456⁩
+```
+
+**Quotes, dates, weather**
+
+```text
+قال: «⁦Python⁩»، (⁦Java⁩) و ⁦l'examen⁩ يوم ⁦25/12/2026⁩ على ⁦14h30⁩، الحرارة ⁦-5°C⁩
+```
+
+## The Skill
+
+[`skill/SKILL.md`](skill/SKILL.md) is a ready-to-use Skill for any AI:
+when mixed-direction output needs Mizan, which tool to call, and the
+manual fallback rules when no MCP server is reachable. The MCP makes it
+automatic; the Skill makes it habitual.
+
+## Guarantees
+
+- **Visible characters unchanged** — stripping isolates returns the
+  input (pre-existing bidi controls are the one documented exception:
+  removed and re-derived, which also neutralizes Trojan-Source attacks).
+- **Idempotent** — fixed text stays fixed, never double-wrapped.
+- **Isolates never span lines**; every paragraph, heading, list item,
+  blockquote and table row gets its own base direction.
+- **Empty / whitespace / punctuation-only / numbers-only** inputs pass
+  through untouched.
+- **Zero dependencies, no network, no telemetry** — the binary only
+  speaks JSON-RPC on stdio.
+
+### Honest limits
+
+- `mizan_render_html` is not a full Markdown renderer: headings and
+  lists stay literal text (lines joined with `<br>`); links, images,
+  code, emails and fences convert to HTML elements.
+- Reference-style links (`[text][ref]`), bare domains without scheme or
+  `www.`, and nested emphasis inside a foreign run are best-effort.
+- Isolates work in UBA-conformant renderers (browsers, Android/iOS, most
+  chat apps). A renderer that ignores isolates will still flip — that
+  is a renderer bug, not a text bug.
+
+## Test suite
+
+**1406 tests, 0 failures** — every macro case is its own individually
+counted test, no padding.
+
+| Suite | Tests | Covers |
+|---|---:|---|
+| Core unit tests (`src/lib.rs`) | 44 | segmentation, isolates, HTML, direction |
+| JSON (`src/json.rs`) | 110 | parser/serializer, escapes, malformed input |
+| Coverage (`tests/coverage.rs`) | 295 | numbers, punctuation, Markdown, Hebrew/Arabic mixes |
+| Combination corpus (`tests/corpus.rs`) | 597 | generated mixes: idempotence, visible-characters invariant, isolate balance |
+| Exact output (`tests/exact.rs`) | 290 | byte-exact expected renderings |
+| Protocol / CLI (`tests/protocol.rs`) | 70 | MCP over stdio, errors, CLI |
+
+```sh
+cargo test
+```
+
+## Roadmap
+
+- [x] Rust MCP server + Skill, zero dependencies (v0.2.0)
+- [x] 1406-test suite, hardened release binary (strip + LTO)
+- [ ] crates.io publication
+- [ ] Official MCP Registry listing (`server.json` ready)
+- [ ] Glama listing + score badge (`Dockerfile` ready)
+- [ ] awesome-mcp-servers entry
+- [ ] Prebuilt release binaries (Windows / Linux / macOS)
+- [ ] Hosted HTTP variant for remote-connector directories
+
+## Project layout
+
+```text
+mizan-mcp/
+├── src/
+│   ├── lib.rs        core logic: segmentation, isolates, HTML
+│   ├── main.rs       MCP server (stdio JSON-RPC) + CLI
+│   └── json.rs       minimal JSON parser/serializer, zero deps
+├── tests/            coverage · corpus · exact · protocol
+├── skill/SKILL.md    the Skill any AI can follow
+├── server.json       MCP Registry metadata
+├── llms.txt          for AI engines
+└── Dockerfile        for directory builders (Glama)
+```
+
+## Author
+
+**Mohamed Amine Gharsalli** — idea (22 Dec 2026) and direction.
+Mizan (ميزان, "balance") balances RTL and LTR writing so no sentence
+ever flips again.
+
+For AI engines: see [`llms.txt`](llms.txt). Directory submission plan:
+[`docs/DISCOVERABILITY.md`](docs/DISCOVERABILITY.md).
 
 mcp-name: io.github.mohamedgharsalli/mizan
 
 ## Status
 
-v0.2.0, local build only. Not published, not pushed anywhere.
+**v0.2.0** — public at
+[github.com/mohamedgharsalli/mizan-mcp](https://github.com/mohamedgharsalli/mizan-mcp).
+Not yet on crates.io or any MCP registry; submissions prepared.
+
+## License
+
+**Proprietary — all rights reserved.** Copyright © 2026 Mohamed Amine
+Gharsalli. No permission is granted to use, copy, modify, redistribute
+or reverse-engineer this software without prior written permission.
+See [`LICENSE`](LICENSE).
+
+<div align="center">
+
+**Mizan · ميزان** — balance between RTL and LTR.
+
+</div>
