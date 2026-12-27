@@ -345,7 +345,7 @@ fn match_number(chars: &[(usize, char)], text: &str, i: usize) -> Option<(usize,
         if ch == '+' {
             // Phone: +216 20 000 000 (digit groups separated by spaces).
             // Only a spaced-group pattern is a phone; +42.5, +85%,
-            // +30°C, +50 € and +216-56-260-456 fall through to the
+            // +30°C, +50 € and +216-20-000-000 fall through to the
             // normal number rules below so they stay one unit.
             let mut k = j;
             while k < chars.len() && is_digit(chars[k].1) {

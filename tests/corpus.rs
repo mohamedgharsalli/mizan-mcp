@@ -276,7 +276,7 @@ corpus_case! {
 // ---- mixed4 ----
 corpus_case! {
     c_mixed4_001: "مرحبا שלום Python 85% اليوم";
-    c_mixed4_002: "السلام עולם Node.js +216 56 260 456 غدوة";
+    c_mixed4_002: "السلام עולם Node.js +216 20 000 000 غدوة";
     c_mixed4_003: "أهلا תודה Firebase 0xFF تو";
     c_mixed4_004: "صباح الخير שלום Conception SI 23:59 اليوم";
     c_mixed4_005: "مرحبا עולם FST Sidi Bouzid 1ère غدوة";

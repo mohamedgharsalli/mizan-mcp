@@ -21,7 +21,7 @@ direction from neighbours (Unicode Bidirectional Algorithm, UAX #9).
 Apply Mizan to any output that mixes:
 - Arabic/Hebrew with Latin-script words (names, terms, brands)
 - RTL text with numbers, `%`, dates, times, prices, phone numbers
-  (`85%`, `12.500`, `25/12/2026`, `14h30`, `50 €`, `+216 56 260 456`)
+  (`85%`, `12.500`, `25/12/2026`, `14h30`, `50 €`, `+216 20 000 000`)
 - RTL text with code, commands, file paths, Markdown links, or links
 - Latin text containing an Arabic/Hebrew name or quote
 
@@ -73,7 +73,7 @@ Follow these rules yourself when writing mixed-direction output:
    units, even inside Arabic. Never put an isolate inside a link
    destination or inside a fenced code block.
 5. Numbers with `%`, separators, currency, time or phone shape
-   (`85%`, `12.500`, `14h30`, `50 €`, `+216 56 260 456`) are isolates
+   (`85%`, `12.500`, `14h30`, `50 €`, `+216 20 000 000`) are isolates
    inside RTL text. Pure digits and Arabic-Indic digits (`١٢٣`, `٤٥٪`)
    need nothing.
 6. Sentence punctuation (`.`, `!`, `?`, `)`, `،`), quotes, brackets and

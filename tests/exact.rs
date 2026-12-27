@@ -31,7 +31,7 @@ exact_plain! {
     x_num_exact_009: "القيمة 14h30 اليوم" => "القيمة \u{2066}14h30\u{2069} اليوم";
     x_num_exact_010: "القيمة 9:05 اليوم" => "القيمة \u{2066}9:05\u{2069} اليوم";
     x_num_exact_011: "القيمة 16:30 اليوم" => "القيمة \u{2066}16:30\u{2069} اليوم";
-    x_num_exact_012: "القيمة +216 56 260 456 اليوم" => "القيمة \u{2066}+216 56 260 456\u{2069} اليوم";
+    x_num_exact_012: "القيمة +216 20 000 000 اليوم" => "القيمة \u{2066}+216 20 000 000\u{2069} اليوم";
     x_num_exact_013: "القيمة 10-20 اليوم" => "القيمة \u{2066}10-20\u{2069} اليوم";
     x_num_exact_014: "القيمة 10 - 20 اليوم" => "القيمة \u{2066}10 - 20\u{2069} اليوم";
     x_num_exact_015: "القيمة -5°C اليوم" => "القيمة \u{2066}-5°C\u{2069} اليوم";
@@ -171,7 +171,7 @@ exact_html! {
     h_percent: "النتيجة 85% اليوم" => "<p dir=\"rtl\">النتيجة <bdi dir=\"ltr\">85%</bdi> اليوم</p>";
     h_currency: "الثمن 50 € اليوم" => "<p dir=\"rtl\">الثمن <bdi dir=\"ltr\">50 €</bdi> اليوم</p>";
     h_date_time: "الامتحان 25/12/2026 على 14h30" => "<p dir=\"rtl\">الامتحان <bdi dir=\"ltr\">25/12/2026</bdi> على <bdi dir=\"ltr\">14h30</bdi></p>";
-    h_phone: "اتصل +216 56 260 456 غدوة" => "<p dir=\"rtl\">اتصل <bdi dir=\"ltr\">+216 56 260 456</bdi> غدوة</p>";
+    h_phone: "اتصل +216 20 000 000 غدوة" => "<p dir=\"rtl\">اتصل <bdi dir=\"ltr\">+216 20 000 000</bdi> غدوة</p>";
     h_code: "شغل `cargo test` تو" => "<p dir=\"rtl\">شغل <code dir=\"ltr\">cargo test</code> تو</p>";
     h_url_query: "راجع https://example.com/x?a=1&b=2 تو" => "<p dir=\"rtl\">راجع <a dir=\"ltr\" href=\"https://example.com/x?a=1&amp;b=2\">https://example.com/x?a=1&amp;b=2</a> تو</p>";
     h_www: "راجع www.example.com تو" => "<p dir=\"rtl\">راجع <a dir=\"ltr\" href=\"https://www.example.com\">www.example.com</a> تو</p>";
@@ -310,7 +310,7 @@ exact_segments! {
     s_url: "راجع https://example.com تو" => ["text", "rtl", "راجع "; "url", "ltr", "https://example.com"; "text", "neutral", " "; "text", "rtl", "تو"];
     s_email: "ابعت a@b.com تو" => ["text", "rtl", "ابعت "; "email", "ltr", "a@b.com"; "text", "neutral", " "; "text", "rtl", "تو"];
     s_link: "راجع [درس](https://example.com) تو" => ["text", "rtl", "راجع "; "link", "rtl", "[درس](https://example.com)"; "text", "neutral", " "; "text", "rtl", "تو"];
-    s_phone: "اتصل +216 56 260 456 غدوة" => ["text", "rtl", "اتصل "; "number", "ltr", "+216 56 260 456"; "text", "neutral", " "; "text", "rtl", "غدوة"];
+    s_phone: "اتصل +216 20 000 000 غدوة" => ["text", "rtl", "اتصل "; "number", "ltr", "+216 20 000 000"; "text", "neutral", " "; "text", "rtl", "غدوة"];
     s_date_time: "التاريخ 25/12/2026 14h30 تو" => ["text", "rtl", "التاريخ "; "number", "ltr", "25/12/2026"; "text", "neutral", " "; "number", "ltr", "14h30"; "text", "neutral", " "; "text", "rtl", "تو"];
     s_break: "درس Python\nنكمل Java" => ["text", "rtl", "درس "; "text", "ltr", "Python"; "break", "neutral", "\n"; "text", "rtl", "نكمل "; "text", "ltr", "Java"];
     s_parabreak: "درس Python\n\nBonjour محمد" => ["text", "rtl", "درس "; "text", "ltr", "Python"; "break", "neutral", "\n"; "parabreak", "neutral", "\n"; "text", "ltr", "Bonjour "; "text", "rtl", "محمد"];
