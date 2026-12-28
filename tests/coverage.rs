@@ -358,6 +358,74 @@ fn regression_latin_label_line_auto_is_rtl() {
     assert_eq!(to_plain(input, Some("rtl")), expected);
 }
 
+#[test]
+fn regression_status_block_labels_do_not_flip_arabic() {
+    // Exact 8-line status block Mohamed Amine caught flipped worse
+    // after Mizan, 28 Dec 2026: the Latin labels outvoted the Arabic,
+    // the block detected LTR and the Arabic was wrapped in RLI.
+    // Each "Label: content" line takes its base from its content, so
+    // labels are LRI-isolated and the Arabic stays bare (the first
+    // strong character outside an isolate is Arabic => RTL paragraph).
+    let input = "Ishara: 1,327 إشارة بعينات، 3,822 عينة، 0 متحقق منها من الصم. فتنا 1000.\n\
+        Tabr3li: خلفية بيضاء، منطق مصلح، tests 52/52.\n\
+        Lycée Dachra: واجهات بيضاء وFlutter.\n\
+        Rakcha: تحت ثانية، tests 42.\n\
+        حنان: صفحة مبهرة بالـlogo، تستنى الـlist.\n\
+        هادي: تستنى عنوان الـcenter.\n\
+        ICSC: مرحلة ثانية، أجل 7 أيام.\n\
+        الفلوس: 0 دينار تو.";
+    assert_eq!(detect_base_direction(input), "rtl");
+    let out = to_plain(input, None);
+    assert!(!out.contains(RLI), "no RLI around Arabic: {out:?}");
+    assert_eq!(
+        out,
+        format!(
+            "{}: {} إشارة بعينات، {} عينة، 0 متحقق منها من الصم. فتنا 1000.\n\
+             {}: خلفية بيضاء، منطق مصلح، {} {}.\n\
+             {}: واجهات بيضاء و{}.\n\
+             {}: تحت ثانية، {} 42.\n\
+             حنان: صفحة مبهرة بالـ{}، تستنى الـ{}.\n\
+             هادي: تستنى عنوان الـ{}.\n\
+             {}: مرحلة ثانية، أجل 7 أيام.\n\
+             الفلوس: 0 دينار تو.",
+            lri("Ishara"),
+            lri("1,327"),
+            lri("3,822"),
+            lri("Tabr3li"),
+            lri("tests"),
+            lri("52/52"),
+            lri("Lycée Dachra"),
+            lri("Flutter"),
+            lri("Rakcha"),
+            lri("tests"),
+            lri("logo"),
+            lri("list"),
+            lri("center"),
+            lri("ICSC"),
+        )
+    );
+    // Idempotent, and visible characters unchanged.
+    assert_eq!(to_plain(&out, None), out);
+    assert_eq!(strip_isolates(&out), input);
+}
+
+#[test]
+fn label_line_base_comes_from_content_not_label() {
+    // Short lines that used to detect LTR on the label + first bonus.
+    assert_eq!(detect_base_direction("Rakcha: تحت ثانية، tests 42."), "rtl");
+    assert_eq!(detect_base_direction("Lycée Dachra: واجهات بيضاء وFlutter."), "rtl");
+    assert_eq!(detect_base_direction("Tabr3li: خلفية بيضاء، منطق مصلح، tests 52/52."), "rtl");
+    // An Arabic label already anchors RTL (Arabic frame, as in
+    // "قال: Python، Java، و Rust لغات."); only Latin labels rescue.
+    assert_eq!(detect_base_direction("ملاحظة: this page is ready now"), "ltr");
+    assert_eq!(detect_base_direction("Note: this page is ready now"), "ltr");
+    // Not label lines: a sentence ending in a colon, a URL, a time.
+    assert_eq!(
+        detect_base_direction("Le professeur a expliqué la règle puis il a cité : « العلم في الصغر كالنقش على الحجر ومن جد وجد ومن زرع حصد » avant de continuer le cours."),
+        "ltr"
+    );
+}
+
 // ---------- segmentation ----------
 segment_has! {
     s_number_percent: "النتيجة 85% في Python" => "number", "85%";

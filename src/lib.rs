@@ -244,8 +244,81 @@ fn counted_words(text: &str) -> Vec<(&'static str, f64)> {
 /// ...") no longer flips the paragraph LTR. Near-ties keep the
 /// first-strong direction, matching the Unicode rule where it is
 /// unambiguous. An explicit base override always wins.
+/// Base direction of a "LatinLabel: Arabic content" line, taken from
+/// the content after the colon — never from the label. Status lines such as
+/// "Rakcha: تحت ثانية، tests 42." are Arabic lines with a Latin label;
+/// detecting them LTR wrapped the Arabic in RLI isolates, which made
+/// the renderer pick an LTR paragraph and flipped the line worse than
+/// no transform at all (caught 28 Dec 2026 on an 8-line status block
+/// whose labels outvoted its Arabic). With the label LRI-isolated
+/// instead, the first strong character outside an isolate is Arabic
+/// and the paragraph renders RTL. A label is 1-3 same-direction words
+/// with no sentence punctuation; anything else (a French sentence
+/// ending in a colon, a URL, a time) is not a label line.
+fn label_line_base(line: &str) -> Option<&'static str> {
+    let mut t = line.trim();
+    // Strip list / heading / quote markers and a leading "1." / "2)".
+    loop {
+        let u = t.trim_start_matches([' ', '\t', '#', '>', '-', '*', '+']);
+        if u == t {
+            break;
+        }
+        t = u;
+    }
+    let digits: usize = t.chars().take_while(|c| c.is_ascii_digit()).count();
+    if digits > 0 {
+        let rest = &t[digits..];
+        if rest.starts_with(". ") || rest.starts_with(") ") {
+            t = rest[2..].trim_start();
+        }
+    }
+    let colon = t.find([':', '：'])?;
+    let (label, rest) = (&t[..colon], t[colon..].trim_start_matches([':', '：', ' ', '\t']));
+    if label.is_empty()
+        || label.chars().count() > 40
+        || label.split_whitespace().count() > 3
+        || label.chars().any(|c| matches!(c, '.' | '!' | '?' | '،' | '؛' | '؟' | '/' | '@' | '(' | '[' | '"' | '«' | '`' | '$' | '=' | '<' | '>' | '|'))
+        || rest.is_empty()
+        || rest.starts_with('/')
+    {
+        return None;
+    }
+    let label_words = counted_words(label);
+    // Only a Latin label over Arabic content needs rescuing: it is
+    // the first strong character, so it drags the whole paragraph
+    // LTR. An Arabic label already anchors an RTL paragraph, and
+    // "قال: Python، Java، و Rust لغات." must stay Arabic-framed even
+    // though its list is mostly Latin — normal detection handles it.
+    if label_words.first()?.0 != "ltr" || label_words.iter().any(|(d, _)| *d != "ltr") {
+        return None;
+    }
+    let rest_words = counted_words(rest);
+    let first_rest = rest_words.first()?.0;
+    let rtl: f64 = rest_words.iter().filter(|(d, _)| *d == "rtl").map(|(_, w)| w).sum();
+    let ltr: f64 = rest_words.iter().filter(|(d, _)| *d == "ltr").map(|(_, w)| w).sum();
+    if rtl > ltr || (rtl == ltr && first_rest == "rtl") {
+        Some("rtl")
+    } else {
+        None
+    }
+}
+
 pub fn detect_base_direction(text: &str) -> &'static str {
     let stripped = strip_bidi_controls(text);
+    // A single label line, or a block made mostly of label lines
+    // (a status list), takes its base from the label contents.
+    let lines: Vec<&str> = stripped.lines().filter(|l| !l.trim().is_empty()).collect();
+    let label_bases: Vec<&'static str> = lines.iter().filter_map(|l| label_line_base(l)).collect();
+    if !label_bases.is_empty() && (lines.len() == 1 || label_bases.len() * 2 > lines.len()) {
+        let rtl = label_bases.iter().filter(|b| **b == "rtl").count();
+        let ltr = label_bases.len() - rtl;
+        if rtl != ltr {
+            return if rtl > ltr { "rtl" } else { "ltr" };
+        }
+        if lines.len() == 1 {
+            return label_bases[0];
+        }
+    }
     let words = counted_words(&stripped);
     let Some(&(first, _)) = words.first() else {
         return "ltr";
@@ -1212,6 +1285,10 @@ fn analyze(text: &str, base_override: Option<&str>) -> Vec<(Segment, &'static st
                 };
                 let base = match base_override {
                     Some(b) => b,
+                    // Each "Label: content" line in a status block
+                    // gets the base of its own content, even when
+                    // the block as a whole detected the other way.
+                    None if label_line_base(content).is_some() => label_line_base(content).unwrap(),
                     None if is_structural_line(content) => detect_base_direction(content),
                     None => para_base,
                 };
